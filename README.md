@@ -75,6 +75,9 @@ npm run lint
 
 # CSSリンター実行
 npm run lint:css
+
+# Supabaseキープアライブを手動実行
+npm run keepalive:supabase
 ```
 
 ## データ構造
@@ -101,6 +104,19 @@ npm run lint:css
 ### 自動デプロイ
 - GitHubのmainブランチにプッシュすると自動的にデプロイされます
 - プレビューデプロイも自動生成されます
+
+## Supabase Keepalive Automation
+
+無料プランのSupabaseがスリープしないよう、GitHub Actionsで毎日03:00 JST（UTC 18:00）に軽量なSELECTを実行します。
+
+1. `.github/workflows/supabase-keepalive.yml` を確認し、必要に応じて `cron` を変更してください。
+2. GitHubリポジトリに以下のシークレットを追加します。
+   - `SUPABASE_URL`（例: `https://xxxx.supabase.co`）
+   - `SUPABASE_SERVICE_ROLE_KEY`
+3. 必要であれば `SUPABASE_KEEPALIVE_TABLE` 環境変数を設定すると、叩くテーブル名を変更できます（デフォルトは `year_entries`）。
+4. ローカルまたは手動実行でテストしたい場合は `npm run keepalive:supabase` を使ってください。
+
+ワークフローは `workflow_dispatch` でも起動できるため、GitHub Actions画面から即時実行して状態を確認できます。
 
 ## 貢献
 
